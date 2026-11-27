@@ -1,0 +1,137 @@
+https://github.com/NandhiVardhanReddy/maven-java-project
+https://github.com/NandhiVardhanReddy/maven-web-project
+https://github.com/Sriramvenkatasai/foodsystem
+
+
+
+
+
+ssh key
+sudo apt update
+sudo apt-get install docker.io
+sudo apt install git
+sudo apt install nano
+git clone
+ls
+nano Dockerfile
+sudo docker build -t myapp .
+sudo docker run -d -p 80:80 myweb
+
+
+
+cd "C:\Users\velim\OneDrive\Desktop\New folder (2)"
+icacls kris.pem /inheritance:r
+icacls kris.pem /remove "NANDHU\CodexSandboxUsers"
+icacls kris.pem /grant:r "%USERNAME%:R"
+icacls kris.pem
+ssh -i "kris.pem" ubuntu@ec2-54-163-58-171.compute-1.amazonaws.com
+
+
+
+# 6. Tag Docker image
+docker tag myapp YOUR_USERNAME/myapp:v1
+
+# 7. Push image to Docker Hub
+docker push YOUR_USERNAME/myapp:v1
+
+# 8. Pull image from Docker Hub
+docker pull YOUR_USERNAME/myapp:v1
+
+
+# 1. Login
+docker login
+
+# 2. Build Redis image
+docker build -t myredis .
+
+# 3. List images
+docker images
+
+# 4. Build another image
+docker build -t my .
+
+# 5. Run container
+docker run -d --name mine -p 80:90 my
+
+# 6. Run with different host port
+docker run -d --name mine -p 801:90 my
+
+# 7. Check running containers
+docker ps
+
+# 8. Check all containers
+docker ps -a
+
+# 9. Remove container
+docker rm 382ec509e1be
+
+# 10. Stop container
+docker stop 1439e43547bd
+
+# 11. Commit container as image
+docker commit 1439e43547bd nandhivardhanreddy/my
+
+# 12. Login
+docker login
+
+# 13. Push image
+docker push nandhivardhanreddy/my
+
+
+
+
+
+# 1. START MINIKUBE CLUSTER
+minikube start --driver=docker
+minikube status
+kubectl get nodes
+
+
+# 2. CREATE DEPLOYMENT WITH 2 REPLICAS
+kubectl create deployment digital-library --image=nginx --replicas=2
+kubectl get deployments
+kubectl get pods
+
+
+# 3. EXPOSE APPLICATION USING SERVICE
+kubectl expose deployment digital-library --type=NodePort --port=80
+kubectl get services
+minikube service digital-library
+
+
+# 4. SCALE DEPLOYMENT FROM 2 TO 5 REPLICAS
+kubectl scale deployment digital-library --replicas=5
+kubectl get deployments
+kubectl get pods
+
+
+# 5. DEMONSTRATE AUTOMATIC POD RECREATION
+kubectl get pods
+kubectl delete pod POD_NAME
+kubectl get pods
+kubectl get deployments
+
+
+# 6. ROLLING UPDATE
+kubectl set image deployment/digital-library nginx=nginx:1.26
+kubectl rollout status deployment/digital-library
+kubectl describe deployment digital-library
+
+
+# 7. ROLLBACK
+kubectl rollout history deployment/digital-library
+kubectl rollout undo deployment/digital-library
+kubectl rollout status deployment/digital-library
+kubectl describe deployment digital-library
+
+
+# 8. FINAL VERIFICATION
+kubectl get nodes
+kubectl get deployments
+kubectl get pods
+kubectl get services
+kubectl rollout history deployment/digital-library
+
+
+# 9. STOP MINIKUBE
+minikube stop
